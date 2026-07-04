@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/db";
-import { demoBookings } from "@/db/schema";
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,17 +20,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const result = await db.insert(demoBookings).values({
-      parentName,
-      studentName,
-      email,
-      phone,
-      studentClass,
-      subjects,
-      message: message || null,
-    }).returning();
-
-    return NextResponse.json({ success: true, data: result[0] }, { status: 201 });
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          parentName,
+          studentName,
+          email,
+          phone,
+          studentClass,
+          subjects,
+          message: message || null,
+        },
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Demo booking error:", error);
     return NextResponse.json(
