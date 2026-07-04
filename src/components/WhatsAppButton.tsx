@@ -19,7 +19,7 @@ function WhatsAppIcon({ size = 28 }: { size?: number }) {
 export default function WhatsAppButton() {
   return (
     <motion.a
-      href="https://wa.me/919999999999"
+      href="https://wa.me/918920837804"
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0 }}
