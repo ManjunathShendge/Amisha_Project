@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const GOOGLE_SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL!;
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -20,6 +22,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const scriptRes = await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        parentName,
+        studentName,
+        email,
+        phone,
+        studentClass,
+        subjects,
+        message: message || "",
+        formType: "demo",
+      }),
+    });
+
+    const scriptData = await scriptRes.json();
+
+    if (!scriptData.success) {
+      return NextResponse.json(
+        { success: false, error: scriptData.error || "Failed to submit booking" },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json(
       {
         success: true,
@@ -35,10 +61,10 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error("Demo booking error:", error);
     return NextResponse.json(
-      { success: false, error: "Failed to submit booking" },
+      { success: false, error: error?.message || "Failed to submit booking" },
       { status: 500 }
     );
   }
