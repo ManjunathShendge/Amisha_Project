@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Shield, UserCheck, FileText, MessageSquare, ArrowRight } from "lucide-react";
-import Image from "next/image";
+import { SVG3D } from "3dsvg";
 
 const trustIndicators = [
   { icon: Shield, label: "Verified Tutors" },
@@ -10,6 +10,23 @@ const trustIndicators = [
   { icon: FileText, label: "Weekly Reports" },
   { icon: MessageSquare, label: "Parent Updates" },
 ];
+
+const mySvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="2048" height="2048" role="img" aria-labelledby="title desc">
+  <title id="title">Yours Wisely official brand logo</title>
+  <desc id="desc">Royal blue square with warm gold geometric YW monogram and graduation cap.</desc>
+  <rect width="2048" height="2048" fill="#1E00B8"/>
+  <g fill="#FFE05E">
+    <path d="M1024 166 1568 313 1272 405 1272 648c-43-91-136-142-248-142-112 0-202 51-245 135V438L509 389 1024 166Z"/>
+    <circle cx="490" cy="383" r="23"/>
+    <path d="M489 405c-9 34-2 69 20 111 27 52 20 106-21 163-18 26-39 49-57 67 41-25 79-63 97-111 20-55 11-102-13-150-18-36-28-62-26-80Z"/>
+    <path d="M489 601c-15 44-42 82-83 124 31-16 57-37 79-64-8 35-23 66-47 99 44-37 72-78 88-125l-37-34Z"/>
+    <path d="M200 689h581l98 172H300L200 689Z"/>
+    <path d="M1283 689h580l-99 172h-381l-113 196-98-172 111-196Z"/>
+    <path d="M781 689h1l540 937-100 173L681 861h198L781 689Z"/>
+    <path d="M384 1007h199l359 620-100 172-458-792Z"/>
+    <path d="M1480 1007h200l-267 462-100-173 167-289Z"/>
+  </g>
+</svg>`;
 
 export default function Hero({ onBookDemo }: { onBookDemo: () => void }) {
   return (
@@ -53,15 +70,12 @@ export default function Hero({ onBookDemo }: { onBookDemo: () => void }) {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05] tracking-tight">
-              Helping Every Student{" "}
-              <span className="text-gradient-blue">Learn Wisely</span>,{" "}
-              <span className="text-gradient-gold">Grow Confidently.</span>
+              Every Student Deserves{" "}
+              <span className="text-gradient-gold">to Learn Wisely.</span>
             </h1>
 
             <p className="mt-6 text-lg text-white/60 leading-relaxed max-w-xl">
-              Personalized home tuition, dedicated mentorship, and continuous
-              progress tracking to help students achieve academic excellence
-              and lifelong confidence.
+              Personalized home tuition, expert mentors, and measurable academic growth.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
@@ -69,7 +83,7 @@ export default function Hero({ onBookDemo }: { onBookDemo: () => void }) {
                 onClick={onBookDemo}
                 className="group px-8 py-4 bg-warm-gold text-black font-bold rounded-full hover:bg-warm-gold-light transition-all duration-200 shadow-lg shadow-warm-gold/20 hover:shadow-warm-gold/40 text-center flex items-center justify-center gap-2 animate-pulse-gold"
               >
-                Book Free Academic Assessment
+                Book FREE Demo Class
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
               <a
@@ -112,14 +126,22 @@ export default function Hero({ onBookDemo }: { onBookDemo: () => void }) {
 
               <div className="relative bg-dark-card rounded-3xl border border-white/10 p-8 shadow-2xl">
                 <div className="flex items-center justify-center mb-8">
-                  <div className="relative w-52 h-52 rounded-2xl overflow-hidden bg-royal-blue flex items-center justify-center shadow-xl shadow-royal-blue/40">
-                    <Image
-                      src="/images/logo.svg"
-                      alt="Yours Wisely Logo"
-                      width={208}
-                      height={208}
-                      className="object-contain w-44 h-44"
-                      priority
+                  <div className="relative w-52 h-52 rounded-2xl overflow-hidden flex items-center justify-center bg-transparent">
+                    <SVG3D
+                      svg={mySvg}
+                      smoothness={0.6}
+                      color="#eab308"
+                      material="chrome"
+                      metalness={0}
+                      roughness={0.03}
+                      opacity={0.7}
+                      animate="float"
+                      animateSpeed={1.1}
+                      zoom={5}
+                      cursorOrbit
+                      orbitStrength={0.5}
+                      resetOnIdle
+                      resetDelay={1}
                     />
                   </div>
                 </div>

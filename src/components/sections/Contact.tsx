@@ -78,8 +78,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-white">Phone</p>
-                    <a href="tel:+919999999999" className="text-sm text-white/60 hover:text-warm-gold transition-colors">
-                      +91 99999 99999
+                    <a href="tel:+918920837804" className="text-sm text-white/60 hover:text-warm-gold transition-colors">
+                      +91 8920837804
                     </a>
                   </div>
                 </div>
@@ -89,8 +89,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-white">Email</p>
-                    <a href="mailto:hello@yourswisely.com" className="text-sm text-white/60 hover:text-warm-gold transition-colors">
-                      hello@yourswisely.com
+                    <a href="mailto:yourswisely@proton.me" className="text-sm text-white/60 hover:text-warm-gold transition-colors">
+                      yourswisely@proton.me
                     </a>
                   </div>
                 </div>
